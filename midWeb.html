@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air University - A Societal Mission & Campus News</title>
+  <style>
+    /* Global Styles */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Header Styles */
+    header {
+      background-color: #890505;
+      color: #FFFFFF;
+      padding: 10px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      /* Keep the navbar fixed */
+      width: 100%;
+      z-index: 1000;
+      /* Higher z-index to ensure it is on top */
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+    }
+
+    nav li {
+      margin-right: 20px;
+    }
+
+    nav a {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+
+    /* Hero Section Styles */
+    .hero {
+      background-image: url(https://www.stanford.edu/wp-content/uploads/2023/10/Hero-3-2-2048x1362.jpg);
+      background-size: cover;
+      background-position: center;
+      height: 100vh;
+      display: flex;
+
+      background-attachment: fixed;
+      justify-content: center;
+      align-items: center;
+      color: #FFFFFF;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      width: 100vw;
+    }
+
+    .hero h1 {
+      font-size: 70px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .hero .btn {
+      background-color: #BD0000;
+      color: #FFFFFF;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 5px;
+      font-size: 20px;
+      cursor: pointer;
+      margin-right: 30%;
+    }
+
+    /* Mission Statement Styles */
+    main {
+      padding: 40px 80px;
+    }
+
+    .mission-statement {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .mission-statement h1 {
+      font-size: 40px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .mission-statement p {
+      font-size: 20px;
+      line-height: 1.6;
+      max-width: 800px;
+      margin: 0 auto 20px;
+    }
+
+    .mission-statement .more-btn {
+      background-color: #BD0000;
+      color: #FFFFFF;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 5px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* Campus News Styles */
+    .campus-news {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-gap: 20px;
+      padding: 20px 80px;
+    }
+
+    .news-item {
+      display: flex;
+      flex-direction: column;
+      background-color: #F2F2F2;
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    .news-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    .news-item h2 {
+      margin-top: 10px;
+      font-size: 18px;
+    }
+
+    .news-item p {
+      margin-top: 5px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    /* Making the first and last news items span two columns */
+    .news-item:first-child {
+      grid-column: span 2;
+    }
+
+    .news-item:last-child {
+      grid-column: span 2;
+    }
+
+    /* Academics Section */
+    .academics-container {
+      padding: 40px;
+    }
+
+    .academics-container h2 {
+      font-size: 3rem;
+      /* Increase the font size */
+      font-weight: bold;
+      /* Make the text bolder */
+      color: black;
+      /* Adjust the text color if desired */
+      text-align: center;
+      /* Center the text */
+      margin-bottom: 2rem;
+      /* Add some spacing below the header */
+    }
+
+
+    .academics-container p {
+      text-align: center;
+      padding-left: 10%;
+      font-size: 20px;
+      line-height: 1.6;
+      max-width: 800px;
+      margin-bottom: 40px;
+    }
+
+    .academics-items {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .academics-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 30%;
+    }
+
+    .academics-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    .academics-item h2 {
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .academics-item p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .academics-item a {
+      color: blue;
+      text-decoration: none;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .academic-areas {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 40px 0;
+    }
+
+    .academic-areas a {
+      color: #0072C6;
+      text-decoration: none;
+      margin: 0 20px;
+      font-size: 18px;
+    }
+
+    .academic-areas div {
+      margin-top: 10px;
+      /* Adjusts space between heading and links */
+    }
+
+    .more-about-academics {
+      background-color: #B00000;
+      color: #FFFFFF;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 5px;
+      font-size: 18px;
+      cursor: pointer;
+      display: block;
+      margin: 40px auto;
+    }
+
+    .research-header {
+      font-size: 3rem;
+      /* Increase the font size */
+      font-weight: bold;
+      /* Make the text bolder */
+      color: black;
+      /* Adjust the text color if desired */
+      text-align: center;
+      /* Center the text */
+      margin-bottom: 2rem;
+      /* Add some spacing below the header */
+    }
+
+    .research-section {
+      background-color: #B00000;
+      color: #FFFFFF;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .research-section h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .research-section p {
+      font-size: 18px;
+      margin-bottom: 40px;
+    }
+
+    .research-stats {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    .research-stat {
+      background-color: #FFFFFF;
+      border-radius: 5px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      text-align: center;
+      width: 30%;
+      margin: 0 20px;
+    }
+
+    .research-stat h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: #B00000;
+    }
+
+    .research-stat p {
+      font-size: 16px;
+      margin-bottom: 0;
+    }
+
+    .more-btn {
+      background-color: #FFFFFF;
+      color: #B00000;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 5px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* Big Overlay*/
+    /* General Styles for the Section */
+    /* General Styles for the Section */
+    .img-section {
+      margin-top: 80px;
+      /* Adjust this value to match or exceed the height of your navbar */
+      padding: 20px 0;
+      /* Optional padding for better spacing */
+      position: relative;
+      /* Helps in positioning child elements */
+    }
+
+    .card {
+      position: relative;
+      /* Ensures correct positioning of the overlay */
+    }
+
+    .card-img {
+      width: 100%;
+      /* Ensure the image is responsive */
+      height: auto;
+      /* Maintain aspect ratio */
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: rgba(0, 0, 0, 0.5);
+      /* Semi-transparent background */
+      color: white;
+      /* Text color for overlay */
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .card:hover .overlay {
+      opacity: 1;
+      /* Show overlay on hover */
+    }
+
+    .overlay h5 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .overlay p {
+      font-size: 16px;
+      text-align: center;
+      max-width: 300px;
+      margin-bottom: 20px;
+    }
+
+    .btn-light {
+      background-color: #fff;
+      color: #333;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    .health-care-section {
+      padding: 2rem 1rem;
+      /* Reduced padding on top/bottom, minimal on sides */
+    }
+
+    .health-care-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .health-care-header h2 {
+      font-size: 3.5rem;
+      /* Increase font size */
+      font-weight: bold;
+      /* Make the text bolder */
+      color: black;
+    }
+
+    .health-care-features {
+      display: flex;
+      /* Use flexbox to align items in a row */
+      justify-content: space-between;
+      /* Space between cards */
+      flex-wrap: nowrap;
+      /* Prevent wrapping */
+      margin: 0 -0.5rem;
+      /* Negative margin to offset side padding */
+    }
+
+    .feature {
+      flex: 1;
+      /* Allow cards to grow equally */
+      margin: 0 0.5rem;
+      /* Small margin on sides of each card */
+      text-align: center;
+      border: 1px solid #ddd;
+      /* Optional: Add a border to the card */
+      border-radius: 10px;
+      /* Optional: Rounded corners */
+      padding: 1rem;
+      /* Optional: Inner padding */
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      /* Optional: Shadow effect */
+    }
+
+    .feature img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+    }
+
+    .feature h3 {
+      margin-top: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .feature p {
+      margin-top: 0.5rem;
+      color: #666;
+      /* Text color */
+      line-height: 1.5;
+      /* Improve line spacing */
+    }
+
+    .appointment-link {
+      background-color: #BD0000;
+      /* Dark red background */
+      color: #fff;
+      /* White text color */
+      padding: 0.4rem 0.8rem;
+      /* Padding for better fit */
+      border-radius: 5px;
+      /* Rounded corners */
+      font-weight: bold;
+      /* Bold text */
+      text-transform: uppercase;
+      /* Uppercase text */
+      display: inline-block;
+      /* Make it behave like a block */
+      margin: 0 0.5rem;
+      /* Margin for spacing */
+    }
+
+    .phone-link {
+      color: #BD0000;
+      /* Link color */
+      text-decoration: none;
+      /* Remove underline */
+      font-weight: bold;
+      /* Bold text */
+    }
+
+    .phone-link:hover {
+      color: #7a0000;
+      /* Change text color on hover */
+      text-decoration: underline;
+      /* Underline on hover */
+    }
+
+    .feature a {
+      display: inline-block;
+      margin-top: 1rem;
+      color: #BD0000;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .feature a:hover {
+      color: #BD0000;
+      /* Change color on hover */
+    }
+
+
+    .events-section {
+      padding-top: 40px;
+      /* Adjust the value as needed */
+      padding-bottom: 40px;
+      /* Adjust the value as needed */
+      background-color: #f9f9f9;
+    }
+
+    .events-section h2 {
+      text-align: center;
+      font-size: 3.5rem;
+      /* Increase font size */
+      font-weight: bold;
+      /* Make the text bolder */
+      color: black;
+    }
+
+    .container {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .event-card {
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      width: 240px;
+      height: 350px;
+      margin: 0 10px;
+    }
+
+    .event-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .event-details {
+      padding: 16px;
+    }
+
+    .event-details .date {
+      font-size: 14px;
+      font-weight: bold;
+      color: #999;
+      margin: 0;
+    }
+
+    .event-details h3 {
+      font-size: 18px;
+      margin: 8px 0;
+    }
+
+    .event-details p {
+      margin: 4px 0;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .event-details .time {
+      font-weight: bold;
+    }
+
+    .more-events-btn-container {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .more-events-btn {
+      background-color: #890505;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+   footer {
+    background-color: #f2f2f2;
+    color: #333;
+    padding: 20px 0; /* Adjust padding only vertically */
+    width: 100%;
+    position: relative;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0; /* Ensure no margin */
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 0 20px; /* Add padding to the content */
+}
+
+.footer-section h3 {
+    margin-top: 0;
+    color: #8c1a0f;
+}
+
+.footer-section ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footer-section li {
+    margin-bottom: 10px;
+}
+
+.footer-section a {
+    color: #333;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-section a:hover {
+    color: #8c1a0f;
+}
+
+.footer-bottom {
+    background-color: #890505;
+    text-align: center;
+    padding: 10px; /* Add padding for the bottom section */
+    bottom: 0%;
+}
+
+.footer-links {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color:white;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+.footer-links a:hover {
+    color: #8c1a0f;
+}
+
+.copyright {
+    font-size: 14px;
+    color:white;
+}
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <nav>
+      <div class="logo">Air University</div>
+      <ul>
+        <li><a href="#">News</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Academics</a></li>
+        <li><a href="#">Research</a></li>
+        <li><a href="#">Health Care</a></li>
+        <li><a href="#">Campus Life</a></li>
+        <li><a href="#">Admission</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </nav>
+
+  </header>
+  <!-- Hero Section -->
+  <div class="hero">
+    <div>
+      <h1>Air University</h1>
+      <button class="btn ">Explore Air</button>
+    </div>
+  </div>
+  <!-- Mission Statement Section -->
+  <main>
+    <section id="mission" class="mission-statement">
+      <h1>A Societal Mission</h1>
+      <p>Air University was founded with a commitment to societal purpose. Our mission is to prepare students for
+        impactful leadership, foster knowledge, and advance creativity. We aim to lead in research that addresses global
+        challenges and promotes sustainable development.</p>
+      <p>By emphasizing integrity, responsibility, and academic excellence, Air University seeks to contribute
+        positively to communities locally and globally.</p>
+      <button class="more-btn">More About Air</button>
+    </section>
+    <!-- Campus News Section -->
+    <section class="campus-news">
+      <div class="news-item">
+        <img
+          src="https://news.stanford.edu/__data/assets/image/0022/161473/A-woman-and-children-in-an-Indian-farm-field.-credit_EqualStock-_-Unsplash.jpg"
+          alt="Health and Medicine">
+        <h2>Air University launches center focused on human and planetary health</h2>
+        <p>HEALTH & MEDICINE</p>
+      </div>
+      <div class="news-item">
+        <img
+          src="https://news.stanford.edu/__data/assets/image/0029/161399/photo-key-Lester-Unraveling20the20Spiderweb20of20Partnerships20Americans20Use20to20Evade20Taxes.jpg.webp"
+          alt="Business">
+        <h2>Mapping the maze where the IRS could find billions in unpaid taxes</h2>
+        <p>BUSINESS</p>
+      </div>
+      <div class="news-item">
+        <img
+          src="https://news.stanford.edu/__data/assets/image/0020/161345/20240814_Office_Objects_with_Nate_Persily-_95A1019_-big-grin.jpg"
+          alt="Law">
+        <h2>Nate Persily's mini museum of election history</h2>
+        <p>LAW</p>
+      </div>
+      <div class="news-item">
+        <img src="https://news.stanford.edu/__data/assets/image/0019/161533/20201103_Vote11.jpg" alt="Social Sciences">
+        <h2>Six things political scientists are watching this election</h2>
+        <p>SOCIAL SCIENCES</p>
+      </div>
+      <div class="news-item">
+        <img
+          src="https://news.stanford.edu/__data/assets/image/0028/161488/20240829_roar_emcapistranoabreu_diegolima-004.jpg"
+          alt="Education">
+        <h2>Study reveals disparities in Brazilian schools</h2>
+        <p>EDUCATION</p>
+      </div>
+      <div class="news-item">
+        <img src="https://news.stanford.edu/__data/assets/image/0023/160835/Amulets-crane-AS.JPG" alt="Arts">
+        <h2>Meyer Green welcomes 'Amulets'</h2>
+        <p>ARTS</p>
+      </div>
+    </section>
+    <!-- Academics Section -->
+    <section class="academics-container">
+      <h2>Academics</h2>
+      <p>At Air University, we offer a diverse range of academic programs that cater to the evolving needs of our
+        students and the global community.</p>
+      <div class="academics-items">
+        <div class="academics-item">
+          <img src="https://www.stanford.edu/wp-content/uploads/2023/05/20230418_Grayson_Armour_95A0681-2.jpg"
+            alt="Undergraduate Education">
+          <h2>Undergraduate Education</h2>
+          <p>Rich learning experiences that provide a broad liberal arts foundation and deep subject-area expertise</p>
+          <a href="#">Undergraduate Education ></a>
+        </div>
+        <div class="academics-item">
+          <img
+            src="https://www.stanford.edu/wp-content/uploads/2023/03/20220714Hopkins_Marine_Station_N6A7270-1-2048x1366.jpg"
+            alt="Graduate Education">
+          <h2>Graduate Education</h2>
+          <p>Unsurpassed opportunities to participate in the advancement of entire fields of knowledge</p>
+          <a href="#">Graduate education ></a>
+        </div>
+        <div class="academics-item">
+          <img src="https://www.stanford.edu/wp-content/uploads/2023/03/20211117_Elizabeth_Reese_N6A0441-2048x1366.jpg"
+            alt="Driving Impact">
+          <h2>Driving Impact</h2>
+          <p>Continuing adult education, executive and professional programs, and programs for K-12 students</p>
+          <a href="#">Lifelong Learning ></a>
+        </div>
+      </div>
+    </section>
+    <!-- Research Section -->
+    <section class="research-header">
+      <h2>Research</h2>
+    </section>
+    <section class="research-section">
+
+      <h2>Driving Discoveries Vital to Our World, Our Health, and Our Intellectual Life</h2>
+      <p>At Air University, we are passionate about research that propels our understanding and shapes a better future.
+      </p>
+      <div class="research-stats">
+        <div class="research-stat">
+          <h3>15 Institutes</h3>
+          <p>cross disciplinary boundaries</p>
+        </div>
+        <div class="research-stat">
+          <h3>20 Libraries</h3>
+          <p>hold over 12 million items</p>
+        </div>
+        <div class="research-stat">
+          <h3>$1.98 Billion</h3>
+          <p>sponsored research budget</p>
+        </div>
+      </div>
+      <button class="more-btn">More about research</button>
+    </section>
+    <!-- "Seven schools in which to pursue your passions" Section -->
+    <section class="academic-areas">
+      <h1 style="font-weight: bold;">Seven schools in which to pursue your passion</h1>
+      <div>
+        <a href="#" style="color:#BD0000;">Medicine</a> |
+        <a href="#" style="color:#BD0000;">Law</a> |
+        <a href="#" style="color:#BD0000;">Engineering</a> |
+        <a href="#" style="color:#BD0000;">Business</a> |
+        <a href="#" style="color:#BD0000;">Education</a> |
+        <a href="#" style="color:#BD0000;">Humanities & Sciences</a> |
+        <a href="#" style="color:#BD0000;">Earth & Energy</a>
+      </div>
+      <button class="more-about-academics">More About Academics</button>
+    </section>
+    <!-- Big Overlay Card Section -->
+    <section id="Vision" class="img-section" style="background-color: #333;">
+      <div class="container" style="background-color: #555;">
+        <div class="card big-card">
+          <img src="https://www.stanford.edu/wp-content/uploads/2024/08/Tadashi-homesite.jpg" class="card-img img"
+            alt="Big Overlay Image">
+          <div class="overlay">
+            <h5>Vision</h5>
+            <p>Think a hundred times before you take a decision, but once that decision is taken, stand by it as one
+              man.</p>
+            <a href="index.html" class="btn btn-light">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="events-section">
+      <h2>Upcoming Events</h2>
+      <div class="container">
+        <div class="event-card">
+          <img
+            src="https://localist-images.azureedge.net/photos/45439829176291/square_300/b9be8d5c99a1837d0eceb241e1206b07fd8f76b8.jpg"
+            alt="Educational Farm">
+          <div class="event-details">
+            <p class="date">NOV 09</p>
+            <h3>SOCIAL EVENT/RECEPTION</h3>
+            <p>Volunteering at Stanford Educational Farm</p>
+            <p class="time">09:30 AM PT</p>
+          </div>
+        </div>
+        <div class="event-card">
+          <img
+            src="https://localist-images.azureedge.net/photos/47739087822349/square_300/8d1664ca6fbc9de1c93b376d64d0879e6a7272bb.jpg"
+            alt="Spirit House">
+          <div class="event-details">
+            <p class="date">NOV 09</p>
+            <h3>TOUR</h3>
+            <p>Public Tour | Spirit House:Discover the magic and history of the Spirit House.</p>
+            <p class="time">02:00 PM PT</p>
+          </div>
+        </div>
+        <div class="event-card">
+          <img
+            src="https://localist-images.azureedge.net/photos/47968374647782/square_300/2b2bc4291c09a568cf0d638fbdca6a1901453df8.jpg"
+            alt="Hazard Sign">
+          <div class="event-details">
+            <p class="date">NOV 11</p>
+            <h3>EXHIBITION</h3>
+            <p>Branner Library Monthly Book & Map Exhibit - Naturally Hazardous: Impacts</p>
+            <p class="time">04:00 PM PT</p>
+          </div>
+        </div>
+        <div class="event-card">
+          <img
+            src="https://localist-images.azureedge.net/photos/47978476619625/square_300/bb3cac39ae1f312d948c373a1d32402b55b05a00.jpg"
+            alt="Veterans Day">
+          <div class="event-details">
+            <p class="date">NOV 11</p>
+            <h3>SOCIAL EVENT/RECEPTION</h3>
+            <p>A Legacy of Loyalty and Service: Veterans Day Event</p>
+            <p class="time">03:00 PM PT</p>
+          </div>
+        </div>
+      </div>
+      <div class="more-events-btn-container">
+        <button class="more-events-btn">More events</button>
+      </div>
+    </section>
+    <section class="health-care-section">
+      <div class="health-care-header">
+        <h2>Health Care</h2>
+      </div>
+      <div class="health-care-features">
+        <div class="feature">
+          <img src="https://www.stanford.edu/wp-content/uploads/2022/04/Health-care-1.jpg" alt="FMC Medicine">
+          <h3>FMC Medicine</h3>
+          <p>
+            Leading a worldwide revolution in precision health through biomedical research, education, and clinical
+            enterprises.
+            <span class="appointment-link">Schedule an appointment</span>
+            <br> or call <a class="phone-link" href="tel:6504989000">650-498-9000</a>.
+          </p>
+          <a href="#">FMC Medicine &gt;</a>
+        </div>
+        <div class="feature">
+          <img src="https://www.stanford.edu/wp-content/uploads/2022/04/Health-care-2-2048x1365.jpg"
+            alt="FMC Health Care">
+          <h3>FMC Health Care</h3>
+          <p>
+            Leveraging expertise and advanced technology to deliver unparalleled care for each patient's unique needs.
+            <span class="appointment-link">Schedule an appointment</span>
+            <br>or call <a class="phone-link" href="tel:6504989000">650-498-9000</a>.
+          </p>
+          <a href="#">FMC Health Care &gt;</a>
+        </div>
+        <div class="feature">
+          <img src="https://www.stanford.edu/wp-content/uploads/2022/04/Health-care-3.jpg" alt="FMC Children's Health">
+          <h3>FMC Children's Health</h3>
+          <p>
+            The only health care network in the Bay Area – and one of the few in the country – exclusively dedicated to
+            pediatric.
+            <span class="appointment-link">Schedule an appointment</span>
+            <br>or call <a class="phone-link" href="tel:6504989000">650-498-9000</a>.
+          </p>
+          <a href="#">FMC Children's Health &gt;</a>
+        </div>
+      </div>
+    </section>
+    
+
+  </main>
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>SCHOOLS</h3>
+        <ul>
+          <li><a href="#">Business</a></li>
+          <li><a href="#">Engineering</a></li>
+          <li><a href="#">Arts & Sciences</a></li>
+          <li><a href="#">Education</a></li>
+          <li><a href="#">Law</a></li>
+          <li><a href="#">Medicine</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>ACADEMICS</h3>
+        <ul>
+          <li><a href="#">Undergraduate Programs</a></li>
+          <li><a href="#">Graduate Programs</a></li>
+          <li><a href="#">Online Learning</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>RESEARCH</h3>
+        <ul>
+          <li><a href="#">Research Centers A-Z</a></li>
+          <li><a href="#">Publications</a></li>
+          <li><a href="#">Research Opportunities</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>HEALTH CARE</h3>
+        <ul>
+          <li><a href="#">Stanford Health Care</a></li>
+          <li><a href="#">Patient Care</a></li>
+          <li><a href="#">Health Resources</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>ABOUT US</h3>
+        <ul>
+          <li><a href="#">History</a></li>
+          <li><a href="#">Accreditation</a></li>
+          <li><a href="#">Mission & Vision</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-links">
+        <a href="#">Home</a>
+        <a href="#">Maps & Directions</a>
+        <a href="#">Emergency Info</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Privacy</a>
+      </div>
+      <div class="copyright">
+        © 2024 Air University. All rights reserved.
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

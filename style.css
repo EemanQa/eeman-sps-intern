@@ -1,0 +1,72 @@
+/* Reset & Base */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  overflow-x: hidden;
+  font-family: 'Poppins', sans-serif;
+  background: #0b0c2a url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+  color: #f2f2f2;
+}
+
+/* Navbar */
+.navbar { background: rgba(0, 0, 0, 0.85); }
+.nav-link { color: #fff !important; }
+.nav-link:hover { color: #ffcc00 !important; }
+
+/* Hero */
+.hero {
+  height: 100vh;
+  background: linear-gradient(to bottom right, #111933, #0b0c2a);
+  text-align: center;
+  padding-top: 120px;
+}
+.hero-img { animation: float 5s ease-in-out infinite; }
+@keyframes float { 0%,100%{transform: translateY(0);}50%{transform: translateY(-10px);} }
+
+/* Section common */
+.page-section {
+  padding: 100px 0;
+}
+.gradient-section {
+  background: linear-gradient(135deg, #1f2340, #0b0c2a);
+}
+h2 { color: #ffcc00; margin-bottom: 40px; }
+
+/* Skill cards */
+.skill-card {
+  background: #20223d;
+  color: #f2f2f2;
+  padding: 1.2rem;
+  border-radius: 8px;
+  text-align: center;
+  transition: transform 0.3s, background 0.3s;
+}
+.skill-card:hover {
+  background: #2a2c4e;
+  color: #ffcc00;
+  transform: translateY(-5px);
+}
+
+/* Projects cards */
+.card {
+  background: #161731;
+  color: #f2f2f2;
+  border: none;
+  border-radius: 10px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(255, 204, 0, 0.2);
+}
+
+/* Forms */
+form .form-control {
+  background: #1a1c3e;
+  border: none;
+  color: #ddd;
+}
+.form-control::placeholder { color: #aaa; }
+
+/* Footer */
+footer { background: #000; }

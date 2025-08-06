@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eeman Qamar | Portfolio</title>
+
+  <!-- Bootstrap link and google font link-->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8f9fa;
+    }
+
+    .navbar-custom {
+      backdrop-filter: blur(12px);
+      background-color: rgba(255, 255, 255, 0.6);
+      transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    }
+
+    .navbar-scrolled {
+      background-color: white !important;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+    }
+
+    .nav-link {
+      color: #212529 !important;
+      font-weight: 500;
+      margin-left: 1rem;
+    }
+
+    .nav-link:hover {
+      color: #0d6efd !important;
+    }
+
+    .section-title {
+      font-weight: 700;
+      font-size: 2rem;
+    }
+
+    .hover-scale:hover {
+      transform: scale(1.03);
+      transition: 0.3s ease-in-out;
+    }
+
+    .rounded-section {
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+      background-color: white;
+      padding: 2rem;
+    }
+
+    .fade-up {
+      animation: fadeUp 1s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      background-color: #212529;
+      color: #dee2e6;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="navbar navbar-expand-lg fixed-top navbar-custom" id="mainNavbar">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">Eeman</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<section class="vh-100 d-flex align-items-center" style="padding-top: 80px; background-color: #ffffff;">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6 text-center text-md-start fade-up">
+        <h1 class="fw-bold mb-2">Hi, I'm <span class="text-primary">Eeman Qamar</span></h1>
+        <h4 class="mb-3">Front-End Developer Intern</h4>
+        <p class="mb-4 text-muted">Passionate about clean UI, responsive layouts & user-friendly web interfaces. Currently exploring backend development and system design.</p>
+        <a href="#about" class="btn btn-primary px-4">Explore More</a>
+      </div>
+      <div class="col-md-6 text-center fade-up">
+        <img src="https://cdni.iconscout.com/illustration/premium/thumb/woman-profile-illustration-download-in-svg-png-gif-file-formats--young-female-girl-avatar-portraits-pack-people-illustrations-6590622.png?f=webp"
+             alt="Profile"
+             class="img-fluid rounded-circle border border-3 shadow"
+             style="width: 220px;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About section-->
+<section id="about" class="py-5 bg-light">
+  <div class="container">
+    <div class="rounded-section row g-4 align-items-center">
+      <div class="col-md-6 fade-up">
+        <h2 class="section-title mb-3">About Me</h2>
+        <p class="text-muted">I am an enthusiastic and detail-oriented IT undergraduate at Air University, Islamabad. My primary focus is frontend development, with an increasing interest in backend technologies.</p>
+        <p class="text-muted">I specialize in building responsive websites using HTML, CSS, and Bootstrap. I enjoy creating clean user interfaces, paying close attention to user experience, and writing readable code.</p>
+        <p class="text-muted">Currently, I’m working on improving my JavaScript and Node.js skills while exploring API design and MongoDB database integration. My long-term goal is to become a well-rounded full-stack developer with a strong design sense.</p>
+      </div>
+      <div class="col-md-6 fade-up">
+        <h4 class="fw-semibold mb-3">Education</h4>
+        <ul class="list-unstyled text-muted">
+          <li class="mb-3">
+            <strong>BS Information Technology</strong><br>
+            <small>Air University, Islamabad (2023 – Present)</small>
+          </li>
+          <li class="mb-3">
+            <strong>Intermediate (ICS)</strong><br>
+            <small>Superior College (2021 – 2023)</small>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills section-->
+<section id="skills" class="py-5 bg-white">
+  <div class="container text-center">
+    <h2 class="section-title mb-5">Skills</h2>
+    <div class="row g-4">
+      <div class="col-6 col-md-3"><div class="p-4 shadow-sm bg-light rounded hover-scale">HTML5</div></div>
+      <div class="col-6 col-md-3"><div class="p-4 shadow-sm bg-light rounded hover-scale">CSS3</div></div>
+      <div class="col-6 col-md-3"><div class="p-4 shadow-sm bg-light rounded hover-scale">Bootstrap 5</div></div>
+      <div class="col-6 col-md-3"><div class="p-4 shadow-sm bg-light rounded hover-scale">JavaScript</div></div>
+      <div class="col-6 col-md-3"><div class="p-4 shadow-sm bg-light rounded hover-scale">MongoDB</div></div>
+      <div class="col-6 col-md-3"><div class="p-4 shadow-sm bg-light rounded hover-scale">Git & GitHub</div></div>
+      <div class="col-6 col-md-3"><div class="p-4 shadow-sm bg-light rounded hover-scale">MySQL</div></div>
+      <div class="col-6 col-md-3"><div class="p-4 shadow-sm bg-light rounded hover-scale">VS Code</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects section-->
+<section id="projects" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="section-title text-center mb-5">Projects</h2>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="p-4 shadow rounded bg-white h-100 hover-scale">
+          <h5 class="fw-bold">Responsive Website Clone</h5>
+          <p class="text-muted">Rebuilt a commercial layout using HTML5 & Bootstrap, with mobile-first approach and accessibility focus. Worked on header navigation, cards, and layout grid.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="p-4 shadow rounded bg-white h-100 hover-scale">
+          <h5 class="fw-bold">Student Portal UI</h5>
+          <p class="text-muted">A front-end dashboard for students with login, progress tracking, and profile cards. Built with Bootstrap 5 and custom form validations.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="p-4 shadow rounded bg-white h-100 hover-scale">
+          <h5 class="fw-bold">E-Commerce Interface</h5>
+          <p class="text-muted">Developed front-end layout for an e-commerce store featuring product cards, filtering, responsive grid, and a checkout form UI.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="p-4 shadow rounded bg-white h-100 hover-scale">
+          <h5 class="fw-bold">Task Manager UI</h5>
+          <p class="text-muted">Mockup of a productivity tool with a to-do list, deadline indicators, and category filters. Simple and mobile-responsive layout with light/dark toggle.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact section-->
+<section id="contact" class="py-5 bg-white">
+  <div class="container text-center">
+    <h2 class="section-title mb-4">Contact</h2>
+    <form class="mx-auto" style="max-width: 600px;">
+      <div class="mb-3">
+        <input type="text" class="form-control" placeholder="Your Name" required>
+      </div>
+      <div class="mb-3">
+        <input type="email" class="form-control" placeholder="Your Email" required>
+      </div>
+      <div class="mb-3">
+        <textarea rows="4" class="form-control" placeholder="Your Message" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary px-4">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer of page-->
+<footer class="text-center py-4">
+  <p class="mb-0">&copy; 2025 Eeman Qamar. All rights reserved.</p>
+</footer>
+
+<!-- Scripts for navbar if page is scrolled for more than 60px-->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const navbar = document.getElementById("mainNavbar");
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 60) {
+      navbar.classList.add("navbar-scrolled");
+    } else {
+      navbar.classList.remove("navbar-scrolled");
+    }
+  });
+</script>
+
+</body>
+</html>
